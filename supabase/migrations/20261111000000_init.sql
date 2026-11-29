@@ -838,7 +838,7 @@ begin
   select count(*) into n from public.exam_sessions where exam_id = v_exam;
   delete from public.exam_sessions where exam_id = v_exam;   -- answers ikut terhapus (cascade)
   delete from public.exam_access   where exam_id = v_exam;
-  delete from public.token_attempts;
+  delete from public.token_attempts where true;
   perform set_config('app.exam_status_change', 'on', true);
   update public.exams set status = 'draft', opened_at = null, closed_at = null where id = v_exam;
   perform set_config('app.exam_status_change', 'off', true);
